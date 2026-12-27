@@ -1,0 +1,663 @@
+---
+title: "Data Extration"
+output: html_document
+
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(raster)
+library(sf)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+```
+
+## Ensayo A 
+
+```{r}
+
+AV1 <- rasterToPoints(raster::stack('../data/raster/A.V1.17-7-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/A.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "17-7-2023") 
+
+
+AV2 <- rasterToPoints(raster::stack('../data/raster/A.V2.14-8-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/A.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "14-8-2023") 
+
+
+AV3 <- rasterToPoints(raster::stack('../data/raster/A.V3.19-9-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/A.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "19-9-2023") 
+
+
+AV4<- rasterToPoints(raster::stack('../data/raster/A.V4.17-10-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/A.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "17-10-2023")
+
+
+AV5 <- rasterToPoints(raster::stack('../data/raster/A.V5.3-11-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/A.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "3-11-2023") 
+
+
+AV6 <- rasterToPoints(raster::stack('../data/raster/A.V6.7-12-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/A.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "7-12-2023") 
+
+
+```
+###Guardado RDS
+```{r}
+ saveRDS(AV1,'../data/RDS/AV1.RDS')
+ saveRDS(AV2,'../data/RDS/AV2.RDS')
+ saveRDS(AV3,'../data/RDS/AV3.RDS')
+ saveRDS(AV4,'../data/RDS/AV4.RDS')
+ saveRDS(AV5,'../data/RDS/AV5.RDS')
+saveRDS(AV6,'../data/RDS/AV6.RDS')
+```
+
+## Ensayo B (ENSAYO Zn)
+
+```{r}
+BV1 <- rasterToPoints(raster::stack('../data/raster/B.V1.28-8-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/B.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "28-8-2023") 
+
+BV2 <- rasterToPoints(raster::stack('../data/raster/B.V2.18-9-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/B.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "18-9-2023") 
+
+BV3 <- rasterToPoints(raster::stack('../data/raster/B.V3.17-10-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/B.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "17-10-2023") 
+
+BV4 <- rasterToPoints(raster::stack('../data/raster/B.V4.8-11-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/B.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "8-11-2023") 
+
+BV5 <- rasterToPoints(raster::stack('../data/raster/B.V5.7-12-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/B.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "7-12-2023") 
+```
+###Guardado RDS
+
+```{r}
+saveRDS(BV1,'../data/RDS/BV1.RDS')
+ saveRDS(BV2,'../data/RDS/BV2.RDS')
+ saveRDS(BV3,'../data/RDS/BV3.RDS')
+ saveRDS(BV4,'../data/RDS/BV4.RDS')
+ saveRDS(BV5,'../data/RDS/BV5.RDS')
+```
+## Ensayo C (RET)
+
+```{r}
+CV1 <- rasterToPoints(raster::stack('../data/raster/C.V1.28-8-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/C.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "28-8-2023") 
+
+CV2 <- rasterToPoints(raster::stack('../data/raster/C.V2.8-11-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/C.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "8-11-2023") %>%
+  mutate(mask = ifelse(ndvi>=0.15,0,1))
+
+CV3 <- rasterToPoints(raster::stack('../data/raster/C.V3.7-12-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/C.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "7-12-2023") 
+```
+###Guardado RDS
+
+```{r}
+ saveRDS(CV1,'../data/RDS/CV1.RDS')
+ saveRDS(CV2,'../data/RDS/CV2.RDS')
+ saveRDS(CV3,'../data/RDS/CV3.RDS')
+
+```
+## Ensayo D (Fecha de siembra)
+
+```{r}
+DV1 <- rasterToPoints(raster::stack('../raster/D.V1.28-8-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/D.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "28-8-2023") 
+
+DV2 <- rasterToPoints(raster::stack('../raster/D.V2.18-9-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/D.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "18-9-2023") %>%
+  mutate(mask = ifelse(ndvi>=0.15,0,1))
+
+DV3 <- rasterToPoints(raster::stack('../raster/D.V3.8-11-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/D.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "8-11-2023")
+
+DV4 <- rasterToPoints(raster::stack('../raster/D.V4.7-12-23.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/D.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "7-12-2023") 
+```
+
+###Guardado RDS
+
+```{r}
+saveRDS(DV1,'../data/RDS/DV1.RDS')
+saveRDS(DV2,'../data/RDS/DV2.RDS')
+saveRDS(DV3,'../data/RDS/DV3.RDS')
+saveRDS(DV4,'../data/RDS/DV4.RDS')
+```
+##Ensayo E
+
+```{r}
+EV1 <- rasterToPoints(raster::stack('../data/raster/E.V1.1-11-22.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/E.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "1-11-2022") 
+```
+###Guardado
+
+```{r}
+saveRDS(EV1,'../data/RDS/EV1.RDS')
+```
+##Ensayo F
+
+```{r}
+FV1 <- rasterToPoints(raster::stack('../data/raster/F.V1.1-11-22.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/F.shp')) %>% 
+  rename(blue = 1,
+         green = 2,
+         nir = 3,
+         red = 4,
+         rededge = 5) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "1-11-2022") 
+
+```
+###Guardado
+```{r}
+saveRDS(FV1,'../data/RDS/FV1.RDS')
+```
+
+##Ensayo G 
+
+```{r}
+
+GV1 <- rasterToPoints(raster::stack('../data/raster/H.V1.13-8-20.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/H.V1.shp')) %>% 
+  rename(green = 1,
+         nir = 2,
+         red = 3,
+         rededge = 4) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "13-8-2020") 
+
+GV2 <- rasterToPoints(raster::stack('../data/raster/H.V2.25-9-20.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/H.V2.shp')) %>% 
+  rename(green = 1,
+         nir = 2,
+         red = 3,
+         rededge = 4) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "25-9-2020") 
+
+GV3 <- rasterToPoints(raster::stack('../data/raster/H.V3.30-10-20.tif')) %>%
+  as.data.frame() %>%
+  sf::st_as_sf(coords=c('x','y')) %>%
+  st_set_crs(st_crs(32720)) %>%
+  sf::st_intersection(read_sf('../data/poligonos/H.V3.shp')) %>% 
+  rename(green = 1,
+         nir = 2,
+         red = 3,
+         rededge = 4) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         vuelo_fecha = "30-10-2020")
+
+```
+###Guardado
+```{r}
+saveRDS(GV1,'../data/RDS/GV1.RDS')
+saveRDS(GV2,'../data/RDS/GV2.RDS')
+saveRDS(GV3,'../data/RDS/GV3.RDS')
+```
+### Union de datos
+ 
+```{r}
+### A - Load RDS with trial data
+
+AV1 <- readRDS(file = '../data/RDS/AV1.RDS') %>%
+  mutate(vuelo = 1)
+
+AV2 <- readRDS('../data/RDS/AV2.RDS') %>%
+    mutate(vuelo = 2)
+
+AV3 <- readRDS('../data/RDS/AV3.RDS') %>%
+    mutate(vuelo = 3)
+
+AV4 <- readRDS('../data/RDS/AV4.RDS') %>%
+    mutate(vuelo = 4)
+
+AV5 <- readRDS('../data/RDS/AV5.RDS') %>%
+    mutate(vuelo = 5)
+
+AV6 <- readRDS('../data/RDS/AV6.RDS') %>%
+    mutate(vuelo = 6)
+A_unified <- bind_rows(AV1,AV2,AV3,AV4,AV5,AV6) %>%
+  separate(col=ID, into=c('variedad', 'repeticion'), sep='-')
+A <- A_unified %>%
+  group_by(variedad, repeticion, vuelo, vuelo_fecha) %>%  
+  summarise(
+    median_blue = median(blue, na.rm = TRUE),
+    median_green= median(green, na.rm = TRUE),
+    median_red = median(red, na.rm = TRUE),
+    median_rededge = median(rededge, na.rm = TRUE),
+    median_nir = median(nir, na.rm = TRUE),
+    ) %>%
+  mutate(ensayo = "A")
+
+### B - Load RDS with trial data
+BV1 <- readRDS(file = '../data/RDS/BV1.RDS') %>%
+         mutate(vuelo = 1)
+BV2 <- readRDS('../data/RDS/BV2.RDS') %>%
+  mutate(vuelo = 2)
+BV3 <- readRDS('../data/RDS/BV3.RDS') %>%
+    mutate(vuelo = 3)
+BV4 <- readRDS('../data/RDS/BV4.RDS') %>%
+    mutate(vuelo = 4)
+BV5 <- readRDS('../data/RDS/BV5.RDS') %>%
+    mutate(vuelo = 5)
+
+B_unified<- bind_rows(BV1,BV2,BV3,BV4,BV5) %>%
+  separate(col=ID, into=c('variedad', 'repeticion'), sep='-')
+
+B <- B_unified %>%
+  group_by(variedad, repeticion, vuelo, vuelo_fecha) %>%  
+  summarise(
+    median_blue = median(blue, na.rm = TRUE),
+    median_green= median(green, na.rm = TRUE),
+    median_red = median(red, na.rm = TRUE),
+    median_rededge = median(rededge, na.rm = TRUE),
+    median_nir = median(nir, na.rm = TRUE),) %>%
+  mutate(ensayo = "B")
+
+#C - Load RDS with trial data
+
+CV1 <- readRDS(file = '../data/RDS/CV1.RDS') %>%
+         mutate(vuelo = 1,
+                repeticion = ifelse(ID <= 1867, 1,
+                             ifelse(ID <= 1903, 2, 
+                             ifelse(ID<= 1939,3,
+                             ifelse(ID<= 1989, 1, 
+                             ifelse(ID<= 2039, 2,
+                             ifelse(ID <= 2089, 3,
+                             ifelse(ID <= 2137, 1,
+                            ifelse(ID <= 2185, 2, 3)))))))),
+                FS = ifelse(ID<= 1939,1,
+               ifelse(ID<= 2089, 2,3
+               ))) 
+CV2 <- readRDS('../data/RDS/CV2.RDS') %>%
+  mutate(vuelo = 2,
+                repeticion = ifelse(ID <= 1867, 1,
+                             ifelse(ID <= 1903, 2, 
+                             ifelse(ID<= 1939,3,
+                             ifelse(ID<= 1989, 1, 
+                             ifelse(ID<= 2039, 2,
+                             ifelse(ID <= 2089, 3,
+                             ifelse(ID <= 2137, 1,
+                            ifelse(ID <= 2185, 2, 3)))))))),
+                FS = ifelse(ID<= 1939,1,
+               ifelse(ID<= 2089, 2,3
+               )))
+CV3 <- readRDS('../data/RDS/CV3.RDS') %>%
+    mutate(vuelo = 3,
+                repeticion = ifelse(ID <= 1867, 1,
+                             ifelse(ID <= 1903, 2, 
+                             ifelse(ID<= 1939,3,
+                             ifelse(ID<= 1989, 1, 
+                             ifelse(ID<= 2039, 2,
+                             ifelse(ID <= 2089, 3,
+                             ifelse(ID <= 2137, 1,
+                            ifelse(ID <= 2185, 2, 3)))))))),
+                FS = ifelse(ID<= 1939,1,
+               ifelse(ID<= 2089, 2,3
+               )))
+
+C_unified<- bind_rows(CV1,CV2,CV3) %>%
+  rename(variedad = ID)
+
+C <- C_unified %>%
+  group_by(variedad, repeticion, FS, vuelo, vuelo_fecha) %>%  
+  summarise(
+    median_blue = median(blue, na.rm = TRUE),
+    median_green= median(green, na.rm = TRUE),
+    median_red = median(red, na.rm = TRUE),
+    median_rededge = median(rededge, na.rm = TRUE),
+    median_nir = median(nir, na.rm = TRUE),) %>%
+  mutate(ensayo = "C")
+
+# D Load RDS with trial data
+
+DV1 <- readRDS(file = '../data/RDS/DV1.RDS') %>%
+         mutate(vuelo = 1,
+                repeticion = case_when(
+           ID %in% c(1400:1411, 1448:1459, 1544:1555, 1640:1651, 1736:1747) ~ 1,
+           ID %in% c(1412:1423, 1460:1471, 1556:1567, 1652:1663, 1748:1759) ~ 2,
+           TRUE ~ 3 ), 
+           FS = ifelse(ID <= 1447, 1,
+                      ifelse (ID<= 1495, 2, 
+                      ifelse(ID <= 1591, 3,
+                      ifelse (ID <= 1687, 4,5)))))
+                            
+DV2 <- readRDS('../data/RDS/DV2.RDS') %>%
+  mutate(vuelo = 2,
+                repeticion = case_when(
+           ID %in% c(1400:1411, 1448:1459, 1544:1555, 1640:1651, 1736:1747) ~ 1,
+           ID %in% c(1412:1423, 1460:1471, 1556:1567, 1652:1663, 1748:1759) ~ 2,
+           TRUE ~ 3 ), 
+         FS = ifelse(ID <= 1447, 1,
+                      ifelse (ID<= 1495, 2, 
+                      ifelse(ID<= 1591, 3,
+                      ifelse (ID <= 1687, 4,5)))))
+DV3 <- readRDS('../data/RDS/DV3.RDS') %>%
+    mutate(vuelo = 3,
+                repeticion = case_when(
+           ID %in% c(1400:1411, 1448:1459, 1544:1555, 1640:1651, 1736:1747) ~ 1,
+           ID %in% c(1412:1423, 1460:1471, 1556:1567, 1652:1663, 1748:1759) ~ 2,
+           TRUE ~ 3 ),
+           FS = ifelse(ID <= 1447, 1,
+                      ifelse (ID<= 1495, 2, 
+                      ifelse(ID <= 1591, 3,
+                      ifelse (ID <= 1687, 4,5)))))
+DV4 <- readRDS('../data/RDS/DV4.RDS') %>%
+    mutate(vuelo = 4,
+                repeticion = case_when(
+           ID %in% c(1400:1411, 1448:1459, 1544:1555, 1640:1651, 1736:1747) ~ 1,
+           ID %in% c(1412:1423, 1460:1471, 1556:1567, 1652:1663, 1748:1759) ~ 2,
+           TRUE ~ 3 ),
+           FS = ifelse(ID <= 1447, 1,
+                      ifelse (ID<= 1495, 2, 
+                      ifelse(ID <= 1591, 3,
+                      ifelse (ID <= 1687, 4,5)))))
+
+
+D_unified<- bind_rows(DV1,DV2,DV3, DV4) %>%
+  rename(variedad = ID)
+
+D <- D_unified %>%
+  group_by(variedad, repeticion, FS,vuelo, vuelo_fecha) %>%  
+  summarise(
+    median_blue = median(blue, na.rm = TRUE),
+    median_green= median(green, na.rm = TRUE),
+    median_red = median(red, na.rm = TRUE),
+    median_rededge = median(rededge, na.rm = TRUE),
+    median_nir = median(nir, na.rm = TRUE),) %>%
+  mutate(ensayo = "D")
+  
+# E Load RDS with trial data
+EV1 <- readRDS(file = '../data/RDS/EV1.RDS') %>%
+         mutate(vuelo = 1,
+                repeticion = ifelse(ID <= 2222, 1,
+                             ifelse(ID <= 2226, 2, 
+                             ifelse (ID <= 2230,3, 4))))
+
+E_unified<- bind_rows(EV1) %>%
+
+E <- E_unified %>%
+  group_by(variedad, repeticion, vuelo, vuelo_fecha) %>%  
+  summarise(
+    median_blue = median(blue, na.rm = TRUE),
+    median_green= median(green, na.rm = TRUE),
+    median_red = median(red, na.rm = TRUE),
+    median_rededge = median(rededge, na.rm = TRUE),
+    median_nir = median(nir, na.rm = TRUE),) %>%
+  mutate(ensayo = "E")
+
+# F Load RDS with trial data
+
+FV1 <- readRDS(file = '../data/RDS/FV1.RDS') %>%
+         mutate(vuelo = 1,
+                repeticion = case_when(
+           ID %in% c(1505:1507, 1519:1521, 1533:1535, 1547:1549, 1561:1563, 
+                     
+                     1575:1577, 1589:1591) ~ 1,
+           ID %in% c(1509:1511, 1523:1525, 1537:1539, 1551:1553, 1565:1567, 
+                     1579:1581, 1593:1595) ~ 2,
+           TRUE ~ 3 ))
+
+F_unified<- bind_rows(FV1) %>%
+  rename(variedad = ID)
+
+F <- F_unified %>%
+  group_by(variedad, repeticion, vuelo, vuelo_fecha) %>%  
+  summarise(
+    median_blue = median(blue, na.rm = TRUE),
+    median_green= median(green, na.rm = TRUE),
+    median_red = median(red, na.rm = TRUE),
+    median_rededge = median(rededge, na.rm = TRUE),
+    median_nir = median(nir, na.rm = TRUE),) %>%
+  mutate(ensayo = "F")
+
+# G Load RDS with trial data
+GV1 <- readRDS(file = '../data/RDS/GV1.RDS') %>%
+         mutate(vuelo = 1,
+                repeticion= ifelse(ID <= 1026, 1,
+                ifelse(ID <= 1053, 2, 3)))
+GV2 <- readRDS(file = '../data/RDS/GV2.RDS') %>%
+         mutate(vuelo = 2,
+                repeticion= ifelse(ID <= 1026, 1,
+                ifelse(ID <= 1053, 2, 3)))
+GV3 <- readRDS(file = '../data/RDS/GV3.RDS') %>%
+         mutate(vuelo = 3,
+                repeticion= ifelse(ID <= 1026, 1,
+                ifelse(ID <= 1053, 2, 3)))
+
+G_unified<- bind_rows(GV1, GV2, GV3) %>%
+  rename(variedad = ID)
+
+G <- G_unified %>%
+  group_by(variedad, repeticion, vuelo, vuelo_fecha) %>%  
+  summarise(
+        median_green= median(green, na.rm = TRUE),
+    median_red = median(red, na.rm = TRUE),
+    median_rededge = median(rededge, na.rm = TRUE),
+    median_nir = median(nir, na.rm = TRUE),) %>%
+  mutate(ensayo = "G")
+
+conjunto_iv<- bind_rows(A,B,C,D,E,F,G) %>%
+  rename(blue =median_blue, 
+         green = median_green,
+         red = median_red,
+         rededge = median_rededge,
+         nir = median_nir) %>%
+  mutate(ndvi = (nir-red) / (nir+red),
+         ndre = (nir-rededge) / (nir+rededge), 
+         gcvi = (nir/green)- 1, 
+         gndvi= (nir-green)/(nir+green),
+         CI= (nir/red)) %>%
+  arrange(ensayo, vuelo, variedad)
+
+
+write_xlsx(conjunto_iv, '../data/data_index.xlsx')
+
+```
+
+ 
+ 

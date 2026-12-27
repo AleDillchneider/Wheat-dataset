@@ -1,0 +1,82 @@
+---
+title: "Analisis sensor"
+output: html_document
+date: "2026-07-31"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(readxl)
+library(dplyr)
+library(ggplot2)
+```
+
+## ============================================================
+## Analisis: efecto del sensor (P4 vs Sequoia) sobre la relacion
+## Biomasa (BT) ~ NDRE (modelo cuadratico) 
+## Dataset: IR_BT2b (moment 1:5, tal como se uso para ajustar
+## la curva final del paper)
+## ============================================================
+
+```{r cars}
+
+# ---- 1) Cargar datos ----
+IR_BT2b_b <- read_excel('../data/BT_completo.xlsx') %>%
+   filter(moment %in% c(1, 2, 3,4,5)) %>%
+  mutate(sensor = ifelse(ensayo == "H", "Sequoia", "P4"))
+
+# ---- 2) Reproducir el dataset usado para el modelo (moment 1:5) ----
+# NOTA: esto corresponde al mismo filtro aplicado en IR_BT2b
+
+
+table(IR_BT2b_b$sensor)
+table(IR_BT2b_b$ensayo, IR_BT2b_b$sensor)
+
+# ---- 3) Modelos anidados ----
+# Modelo 1: pooled (sin efecto de sensor)
+m1 <- lm(BT ~ ndre + I(ndre^2), data = IR_BT2b_b)
+
+# Modelo 2: sensor como covariable (mismo "shape", distinto intercepto)
+m2 <- lm(BT ~ ndre + I(ndre^2) + sensor, data = IR_BT2b_b)
+
+# Modelo 3: interaccion completa (curva distinta por sensor)
+m3 <- lm(BT ~ ndre * sensor + I(ndre^2) * sensor, data = IR_BT2b_b)
+
+# ---- 4) Resumen de R2 ----
+cat("R2 pooled:", summary(m1)$r.squared, "\n")
+cat("R2 + sensor (intercepto):", summary(m2)$r.squared, "\n")
+cat("R2 + sensor (interaccion completa):", summary(m3)$r.squared, "\n")
+
+# ---- 5) Tests F anidados ----
+cat("\n--- Test efecto de intercepto por sensor (m1 vs m2) ---\n")
+print(anova(m1, m2))
+
+cat("\n--- Test efecto de forma de curva / interaccion (m2 vs m3) ---\n")
+print(anova(m2, m3))
+
+cat("\n--- Test conjunto del efecto sensor (m1 vs m3) ---\n")
+print(anova(m1, m3))
+
+# ---- 6) Resumen completo del modelo con interaccion ----
+summary(m3)
+
+# ---- 7) Grafico: curvas por sensor vs. curva pooled ----
+plot_sensor <- ggplot(IR_BT2b_b, aes(x = ndre, y = BT, color = sensor)) +
+  geom_point(alpha = 0.5, size = 1.8) +
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2), se = FALSE, linewidth = 1) +
+  geom_smooth(aes(group = 1), method = "lm", formula = y ~ x + I(x^2),
+              se = FALSE, color = "black", linetype = "dashed", linewidth = 1) +
+  scale_color_manual(values = c("P4" = "#1f77b4", "Sequoia" = "#d62728")) +
+  labs(
+    title = "Biomasa ~ NDRE (moments 1-5): curvas por sensor vs. modelo pooled",
+    x = "NDRE", y = "Biomasa (BT)", color = "Sensor"
+  ) +
+  theme_minimal()
+
+print(plot_sensor)
+
+#ggsave("biomasa_ndre_sensor_final.png", plot_sensor,
+       #width = 7, height = 5, dpi = 300)
+
+
+```
